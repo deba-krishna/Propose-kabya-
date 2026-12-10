@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Question ❤️</title>
+
+<style>
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        145deg,
+        #25000f,
+        #57152b,
+        #300013
+    );
+
+    color: white;
+    overflow: hidden;
+}
+
+
+/* MAIN CONTAINER */
+
+.screen {
+    width: 100%;
+    max-width: 390px;
+
+    padding: 35px 22px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.13);
+
+    border-radius: 25px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+
+    position: relative;
+    z-index: 2;
+
+    animation: appear 0.7s ease both;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* HEART ICON */
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 22px;
+
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    50% {
+        transform: scale(1.12);
+    }
+
+}
+
+
+/* TEXT */
+
+h1 {
+    font-size: clamp(22px, 6vw, 27px);
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.subtitle {
+    color: #dfb4c1;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+
+/* BUTTONS */
+
+button {
+    border: none;
+    border-radius: 50px;
+
+    padding: 15px 30px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.yes {
+    background: #d93660;
+    color: white;
+    width: 100%;
+
+    box-shadow: 0 5px 15px rgba(217,54,96,0.2);
+}
+
+.yes:hover {
+    background: #ed4a73;
+}
+
+.no {
+    background: #f5e9ed;
+    color: #8d1737;
+
+    width: 100%;
+}
+
+
+/* BUTTON CONTAINER */
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+}
+
+
+/* SECOND SCREEN */
+
+#secondScreen {
+    display: none;
+}
+
+#secondScreen .icon {
+    font-size: 60px;
+}
+
+
+/* FINAL SCREEN */
+
+#finalScreen {
+    display: none;
+}
+
+#finalScreen .icon {
+    font-size: 65px;
+}
+
+.final-text {
+    color: #f0c4d0;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.final-text strong {
+    color: #ff9bb5;
+    font-size: 20px;
+}
+
+#typing {
+    margin-top: 22px;
+    min-height: 24px;
+    color: #ffb6c8;
+    font-size: 14px;
+}
+
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -60px;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    animation: floatUp linear forwards;
+
+    will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: translate3d(12px, -110vh, 0);
+        opacity: 0;
+    }
+
+}
+
+
+/* WRONG ANSWER */
+
+.message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+
+    transform: translateX(-50%) translateY(-20px);
+
+    background: #f5e9ed;
+    color: #8d1737;
+
+    padding: 13px 22px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s ease;
+
+    z-index: 10;
+
+    white-space: nowrap;
+}
+
+.message.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 380px) {
+
+    .screen {
+        padding: 30px 18px;
+    }
+
+    button {
+        padding: 14px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- WRONG ANSWER MESSAGE -->
+
+<div class="message" id="message">
+    ❌ Wrong Answer 🌝
+</div>
+
+
+<!-- FIRST SCREEN -->
+
+<div class="screen" id="firstScreen">
+
+    <div class="icon">💗</div>
+
+    <h1>DO YOU LOVE ME KABYA?</h1>
+
+    <p class="subtitle">
+        I have a little question for you... 🌹
+    </p>
+
+    <div class="buttons">
+
+<button class=" yes" id="yesBtn" onclick="showSecondScreen()">YES</button>
+<button id="noBtn" onclick="swapButtons()">NO</button>
+
+    </div>
+
+</div>
+
+
+<!-- SECOND SCREEN -->
+
+<div class="screen" id="secondScreen">
+
+    <div class="icon">🫠</div>
+
+    <h1>Are You Really Sure?</h1>
+
+    <p class="subtitle">
+        Think again... This is your final answer? 💗
+    </p>
+
+    <div class="buttons">
+
+        <button class="yes" onclick="showFinalScreen()">
+            YES, DEBA I'M SURE ❤️
+        </button>
+
+        <button class="no" onclick="showMessage()">
+            LET ME THINK 😭
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- FINAL SCREEN -->
+
+<div class="screen" id="finalScreen">
+
+    <div class="icon">💍</div>
+
+    <h1>Congratulations KABYASHREE!</h1>
+
+    <div class="final-text">
+
+        <strong style="font-size: 30px;"> DEBA ♡ KABYA</strong>
+
+️<br>
+🫠😘
+
+    </div>
+
+    <div id="typing"></div>
+
+    <div style="font-size:35px; margin-top:20px;">
+        🥹 ❤️ 🌹
+    </div>
+
+</div>
+
+
+<!-- MUSIC -->
+
+<audio id="firstSong" src="./love.mp3" loop preload="auto"></audio>
+
+<audio id="secondSong" src="./lovr.mp3" loop preload="auto"></audio>
+
+
+<script>
+
+
+// AUDIO
+
+const firstSong = document.getElementById("firstSong");
+const secondSong = document.getElementById("secondSong");
+
+
+// FIRST MUSIC
+
+window.addEventListener("load", () => {
+
+    firstSong.play().catch(() => {
+        console.log("Autoplay blocked. Waiting for interaction.");
+    });
+
+});
+
+
+// START FIRST MUSIC AFTER FIRST INTERACTION
+
+document.addEventListener("click", function startMusic(event) {
+
+    if (event.target.closest("#firstScreen .yes")) return;
+
+    firstSong.play().catch(() => {});
+
+}, { once: true });
+
+
+// WRONG ANSWER MESSAGE
+
+let messageTimer;
+
+function showMessage() {
+
+    const message = document.getElementById("message");
+
+    message.classList.add("show");
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(() => {
+
+        message.classList.remove("show");
+
+    }, 1300);
+
+}
+
+
+// FIRST SCREEN
+
+function showSecondScreen() {
+
+    firstSong.play().catch(() => {});
+
+    document.getElementById("firstScreen").style.display = "none";
+
+    document.getElementById("secondScreen").style.display = "block";
+
+}
+
+
+// FINAL SCREEN
+
+function showFinalScreen() {
+
+    document.getElementById("secondScreen").style.display = "none";
+
+    document.getElementById("finalScreen").style.display = "block";
+
+
+    // CHANGE MUSIC
+
+    firstSong.pause();
+    firstSong.currentTime = 0;
+
+    secondSong.currentTime = 0;
+
+    secondSong.play().catch(error => {
+        console.log(error);
+    });
+
+
+    // START ANIMATIONS
+
+    typingEffect();
+
+    heartRain();
+
+}
+
+
+// TYPING EFFECT
+
+function typingEffect() {
+
+    const text = "Deba weds Kabya 🙈🎉";
+
+    const element = document.getElementById("typing");
+
+    let i = 0;
+
+    const timer = setInterval(() => {
+
+        element.textContent += text.charAt(i);
+
+        i++;
+
+        if (i >= text.length) {
+            clearInterval(timer);
+        }
+
+    }, 90);
+
+}
+
+function swapButtons() {
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    const parent = yesBtn.parentElement;
+
+    if (yesBtn.nextElementSibling === noBtn) {
+        parent.insertBefore(noBtn, yesBtn);
+    } else {
+        parent.insertBefore(yesBtn, noBtn);
+    }
+}
+
+// HEART ANIMATION
+
+let heartTimer;
+
+function heartRain() {
+
+    if (heartTimer) return;
+
+    heartTimer = setInterval(() => {
+
+        const heart = document.createElement("span");
+
+        const emojis = ["❤️", "💗", "💕", "💓", "💖"];
+
+        heart.textContent = emojis[
+            Math.floor(Math.random() * emojis.length)
+        ];
+
+        heart.className = "heart";
+
+        heart.style.left = Math.random() * 95 + "%";
+
+        heart.style.fontSize = (25 + Math.random() * 35) + "px";
+
+        heart.style.animationDuration = (5 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8500);
+
+    }, 650);
+
+}
+
+</script>
+
+</body>
+</html>
